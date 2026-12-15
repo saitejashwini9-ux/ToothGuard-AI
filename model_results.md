@@ -28,6 +28,7 @@
 | Micro F1 | 0.9394 |
 | Label-wise accuracy on known labels | 0.9330 |
 | Exact-match accuracy | Not available |
+
 Label-wise accuracy on known labels	0.9330
 Exact-match accuracy	Not available
 Metrics are calculated under the notebook's known-label masking policy. They should not be interpreted as fully labelled multi-label exact-match accuracy.
@@ -43,6 +44,7 @@ Metrics are calculated under the notebook's known-label masking policy. They sho
 | Mouth_Ulcer | 0.9967 | 0.9935 | 0.9951 | 307 | 426 | 0.0050 |
 | Periodontitis | 0.9474 | 1.0000 | 0.9730 | 18 | 63 | 0.0034 |
 | Tooth_Discoloration | 0.9791 | 0.9894 | 0.9842 | 189 | 307 | 0.0169 |
+
 Unsupported classes: Calculus and Hypodontia had zero verified negative training examples in this run, so the notebook marked them not trainable and reported no test metrics. This is a data-support limitation, not a zero score.
 
 **2. Dataset partition and group provenance**
@@ -55,6 +57,7 @@ Partition	Image count
 | Calibration | 1,325 |
 | Test | 1,325 |
 | **Total** | **13,248** |
+
 Group provenance audit:
 - Verified patient-ID column: not found.
 - Images linked to verified patient IDs: 0.
@@ -71,6 +74,7 @@ Macro-F1 on supported classes, evaluated on the same test images:
 | Brightness reduction | 0.9078 | 0.9004 | 0.8940 | 0.8454 |
 | Gaussian blur | 0.9078 | 0.9056 | 0.8856 | 0.8334 |
 | Gaussian noise | 0.9078 | 0.8946 | 0.8915 | 0.8730 |
+
 The largest observed decrease at severity 3 was under Gaussian blur (macro-F1 0.8334) and brightness reduction (0.8454). These are synthetic corruption results and should be interpreted as controlled sensitivity tests only.
 
 **4. Ablation status**
