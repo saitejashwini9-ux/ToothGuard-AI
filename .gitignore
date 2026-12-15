@@ -1,0 +1,76 @@
+
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# ==============================
+# Jupyter Notebook
+# ==============================
+.ipynb_checkpoints/
+
+# ==============================
+# Virtual Environments
+# ==============================
+venv/
+env/
+.venv/
+
+# ==============================
+# Dataset Files
+# ==============================
+data/
+datasets/
+*.zip
+*.rar
+*.7z
+
+# ==============================
+# Model Checkpoints
+# ==============================
+*.pth
+*.pt
+*.ckpt
+*.h5
+*.onnx
+*.weights
+
+# ==============================
+# Logs and Temporary Files
+# ==============================
+logs/
+*.log
+temp/
+tmp/
+.cache/
+
+# ==============================
+# Environment Variables and Secrets
+# ==============================
+.env
+.env.*
+!.env.example
+secrets/
+credentials.json
+service-account*.json
+
+# ==============================
+# Operating System Files
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================
+# IDE Settings
+# ==============================
+.vscode/
+.idea/
+
+# ==============================
+# Gradio / Application Cache
+# ==============================
+gradio_cached_examples/
