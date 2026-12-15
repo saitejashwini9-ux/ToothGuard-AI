@@ -67,6 +67,7 @@ The executed notebook reports:
 | Macro F1 | 0.9078 |
 | Micro F1 | 0.9394 |
 | Label-wise accuracy on known labels | 0.9330 |
+
 Label-wise accuracy on known labels	0.9330
 These metrics are for the supported classes and known labels under the notebook's masked evaluation procedure. Exact-match accuracy was unavailable because the test set did not consist of fully labelled images.
 
@@ -91,6 +92,7 @@ The notebook partitioned 13,248 images as follows:
 | Validation | 1,325 |
 | Calibration | 1,325 |
 | Test | 1,325 |
+
 Important split limitation: the executed audit found no verified patient-ID column, no filename-derived shared case groups, and 13,248 images without a shared identifier. Each image was therefore treated as its own group for partitioning. This prevents duplicate group IDs from crossing partitions only when such IDs exist; it does not establish patient-level independence. Do not describe this run as a verified patient-level split. A future evaluation should use stable, de-identified patient IDs and keep all images from each patient in one partition.
 
 The best training checkpoint was selected at epoch 5 with validation macro-F1 of 0.8863.
@@ -111,7 +113,7 @@ These are synthetic robustness tests, not a substitute for evaluation on images 
 - Optional classifier training ablations were disabled in the executed notebook (RUN_TRAINING_ABLATIONS = False). Do not claim that the ResNet-18, unweighted-loss, or naive unmasked-loss comparisons were completed.
 - The notebook contains a helper for evaluating YOLO detectors on a labelled test split. A test-split evaluation result was not reported by that helper in this run. Do not present a training/validation metric as held-out test performance.
 - The X-ray and tooth-localization workflows are separate from the RGB multi-label classifier. Report their test metrics only after evaluating a labelled, independent test split.
-- 
+  
 **Dataset sources and permissions**
 Complete reports/dataset_source_audit.csv with the exact dataset names, URLs/DOIs, versions, licenses, annotation formats, and image counts used in your run. Do not guess dataset provenance.
 
