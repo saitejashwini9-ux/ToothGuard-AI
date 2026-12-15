@@ -1,5 +1,7 @@
 **ToothGuard — Executed Model Results**
+
 **1. RGB multi-label classifier**
+
 **Architecture:** EfficientNet-B0
 **Task:** Multi-label RGB dental-image classification
 **Training objective:** masked binary cross-entropy
