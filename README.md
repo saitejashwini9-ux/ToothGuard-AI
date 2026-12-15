@@ -4,10 +4,13 @@ ToothGuard is a research prototype for dental image analysis. The executed noteb
 This is not a clinically validated diagnostic system or medical device. Model outputs are research predictions only and must not be used to diagnose, rule out disease, or make treatment decisions.
 
 **Repository structure**
+
 ToothGuard-AI/
 
 ├── README.md
+
 ├── ToothGuard.ipynb
+
 ├── requirements.txt
 ├── .gitignore
 └── reports/
