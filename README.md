@@ -5,6 +5,7 @@ This is not a clinically validated diagnostic system or medical device. Model ou
 
 **Repository structure**
 ToothGuard-AI/
+
 ├── README.md
 ├── ToothGuard.ipynb
 ├── requirements.txt
