@@ -6,24 +6,43 @@ This is not a clinically validated diagnostic system or medical device. Model ou
 **Repository structure**
 
 ToothGuard-AI/
+
 ├── README.md
+
 ├── ToothGuard.ipynb
+
 ├── requirements.txt
+
 ├── .gitignore
+
 └── reports/
+
     ├── model_results.md
+    
     ├── robustness_results.csv
+    
     ├── dataset_split_summary.csv
+    
     ├── dataset_source_audit.csv
+    
     └── figures/
+    
         ├── toothguard_v6_training_curves.png
+        
         ├── toothguard_v6_validation_f1.png
+        
         ├── toothguard_v6_per_class_test_metrics.png
+        
         ├── toothguard_v6_test_confusion_matrices.png
+        
         ├── toothguard_v6_test_summary.png
+        
         ├── toothguard_v6_dataset_class_distribution.png
+        
         ├── rgb_robustness_curve.png
+        
         └── dashboard_screenshot.png
+        
 ToothGuard.ipynb is the single notebook containing the code and executed outputs. Keep the executed .ipynb file from your Colab/Jupyter session. An exported HTML copy can be added as supplementary documentation, but it does not replace the notebook.
 
 **Project workflow**
