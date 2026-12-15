@@ -1,0 +1,13 @@
+# Packages used by the ToothGuard Colab notebook.
+# Install PyTorch and torchvision in versions compatible with the active CUDA runtime.
+numpy
+pandas
+scikit-learn
+matplotlib
+Pillow
+tqdm
+opencv-python-headless
+PyYAML
+gradio
+ultralytics
+huggingface_hub
