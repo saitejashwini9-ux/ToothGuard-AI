@@ -3,14 +3,22 @@
 **1. RGB multi-label classifier**
 
 **Architecture:** EfficientNet-B0
+
 **Task:** Multi-label RGB dental-image classification
+
 **Training objective:** masked binary cross-entropy
+
 **Calibration:** Platt calibration for supported classes
+
 **Thresholds:** selected using validation data
+
 **Best epoch:** 5
+
 **Best validation macro-F1:** 0.8863
 
+
 **Held-out test metrics**
+
 | Metric | Value |
 |---|---:|
 | Test loss | 0.1167 |
@@ -25,6 +33,7 @@ Exact-match accuracy	Not available
 Metrics are calculated under the notebook's known-label masking policy. They should not be interpreted as fully labelled multi-label exact-match accuracy.
 
 **Per-class metrics**
+
 | Class | Precision | Recall | F1 | Positive support | Known test examples | Brier score |
 |---|---:|---:|---:|---:|---:|---:|
 | Caries | 0.9355 | 0.9886 | 0.9613 | 88 | 140 | 0.0326 |
@@ -37,6 +46,7 @@ Metrics are calculated under the notebook's known-label masking policy. They sho
 Unsupported classes: Calculus and Hypodontia had zero verified negative training examples in this run, so the notebook marked them not trainable and reported no test metrics. This is a data-support limitation, not a zero score.
 
 **2. Dataset partition and group provenance**
+
 Partition	Image count
 | Partition | Image count |
 |---|---:|
@@ -53,6 +63,7 @@ Group provenance audit:
 Interpretation: images were split as singleton groups. This is not a verified patient-level split. A patient-independent evaluation requires stable de-identified patient IDs and patient-disjoint partitions.
 
 **3. Robustness results**
+
 Macro-F1 on supported classes, evaluated on the same test images:
 | Corruption | Severity 0 | Severity 1 | Severity 2 | Severity 3 |
 |---|---:|---:|---:|---:|
@@ -63,15 +74,18 @@ Macro-F1 on supported classes, evaluated on the same test images:
 The largest observed decrease at severity 3 was under Gaussian blur (macro-F1 0.8334) and brightness reduction (0.8454). These are synthetic corruption results and should be interpreted as controlled sensitivity tests only.
 
 **4. Ablation status**
+
 Classifier training ablations were not run in this execution because RUN_TRAINING_ABLATIONS = False. The following comparisons remain future work:
 - ResNet-18 masked weighted baseline.
 - EfficientNet-B0 masked unweighted loss.
 - Naive unmasked-loss negative control.
 
 **5. YOLO / X-ray / localization status**
+
 The notebook contains separate YOLO workflows and a helper for labelled test-split evaluation. No held-out X-ray or tooth-localization test metrics are claimed in this results summary. Only report detector test metrics after evaluating a labelled independent test split.
 
 **6. Limitations**
+
 1. Patient-level separation is not established.
 2. Calculus and Hypodontia are unsupported due to missing verified negative examples.
 3. Healthy and Dental_Crack have lower F1 than the best-performing supported classes.
