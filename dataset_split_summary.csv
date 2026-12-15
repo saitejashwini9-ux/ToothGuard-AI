@@ -1,0 +1,6 @@
+partition	image_count
+train	9273
+validation	1325
+calibration	1325
+test	1325
+total	13248
