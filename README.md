@@ -94,22 +94,29 @@ The notebook partitioned 13,248 images as follows:
 Important split limitation: the executed audit found no verified patient-ID column, no filename-derived shared case groups, and 13,248 images without a shared identifier. Each image was therefore treated as its own group for partitioning. This prevents duplicate group IDs from crossing partitions only when such IDs exist; it does not establish patient-level independence. Do not describe this run as a verified patient-level split. A future evaluation should use stable, de-identified patient IDs and keep all images from each patient in one partition.
 
 The best training checkpoint was selected at epoch 5 with validation macro-F1 of 0.8863.
+
 **Robustness experiment**
+
 The executed notebook evaluated the same held-out RGB test images under synthetic image corruptions. Macro-F1 values below are for the supported classes.
+
 | Condition | Severity 0 (clean) | Severity 1 | Severity 2 | Severity 3 |
 |---|---:|---:|---:|---:|
 | Brightness reduction | 0.9078 | 0.9004 | 0.8940 | 0.8454 |
 | Gaussian blur | 0.9078 | 0.9056 | 0.8856 | 0.8334 |
 | Gaussian noise | 0.9078 | 0.8946 | 0.8915 | 0.8730 |
+
 These are synthetic robustness tests, not a substitute for evaluation on images collected under different real-world devices, clinics, lighting, or acquisition protocols. The robustness curve should be added under reports/figures/.
+
 **Ablations and detector evaluation status**
 - Optional classifier training ablations were disabled in the executed notebook (RUN_TRAINING_ABLATIONS = False). Do not claim that the ResNet-18, unweighted-loss, or naive unmasked-loss comparisons were completed.
 - The notebook contains a helper for evaluating YOLO detectors on a labelled test split. A test-split evaluation result was not reported by that helper in this run. Do not present a training/validation metric as held-out test performance.
 - The X-ray and tooth-localization workflows are separate from the RGB multi-label classifier. Report their test metrics only after evaluating a labelled, independent test split.
+- 
 **Dataset sources and permissions**
 Complete reports/dataset_source_audit.csv with the exact dataset names, URLs/DOIs, versions, licenses, annotation formats, and image counts used in your run. Do not guess dataset provenance.
 
 Do not upload raw dental images, patient records, identifiable metadata, private annotations, Google Drive contents, API keys, or model checkpoints unless you have permission to redistribute them. Check the licenses of each dataset and pretrained model before sharing.
+
 **Running the notebook**
 1. Open ToothGuard.ipynb in Google Colab.
 2. Select a CUDA-enabled GPU runtime.
@@ -117,6 +124,7 @@ Do not upload raw dental images, patient records, identifiable metadata, private
 4. Install packages listed in requirements.txt. Install PyTorch/torchvision versions compatible with the active Colab CUDA runtime.
 5. Run the notebook cells in order and inspect data, label-support, and split-audit warnings.
 6. To reproduce the reported metrics, use the same data version, preprocessing, split manifest, model checkpoint, calibration parameters, and thresholds.
+   
 **Limitations and future work**
 - Patient-level split integrity remains unverified in this run.
 - Calculus and Hypodontia lack sufficient verified negative training support.
